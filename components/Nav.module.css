@@ -1,0 +1,74 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 52px;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 700;
+  color: var(--white); letter-spacing: 0.04em;
+  text-decoration: none; flex-shrink: 0;
+}
+.logo em { font-style: normal; color: var(--gold-light); }
+
+.links { display: flex; gap: 4px; align-items: center; }
+
+.link {
+  color: var(--muted); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.03em; padding: 8px 12px;
+  text-decoration: none; border-radius: 3px; transition: color 0.2s;
+}
+.link:hover { color: var(--text); }
+.active { color: var(--text) !important; }
+
+.cta {
+  background: var(--primary); color: var(--white) !important;
+  padding: 9px 20px; border-radius: 3px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+  text-decoration: none; margin-left: 8px; transition: background 0.2s;
+}
+.cta:hover { background: var(--primary-deep); }
+
+/* ── MOBILE ── */
+.mobileWrap { display: none; }
+
+.hamburger {
+  list-style: none; cursor: pointer;
+  display: flex; flex-direction: column;
+  gap: 5px; padding: 8px;
+}
+.hamburger::-webkit-details-marker { display: none; }
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text2); border-radius: 2px; transition: background 0.2s;
+}
+.hamburger:hover span { background: var(--text); }
+
+.mobileDropdown {
+  position: fixed; top: 65px; left: 0; right: 0;
+  background: var(--dark2); border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 16px 24px 24px; gap: 4px; z-index: 99;
+}
+.mobileLink {
+  color: var(--text2); text-decoration: none;
+  font-size: 15px; font-weight: 500;
+  padding: 12px 0; border-bottom: 1px solid var(--border); transition: color 0.2s;
+}
+.mobileLink:hover, .mobileLinkActive { color: var(--text); }
+.mobileCta {
+  display: block; margin-top: 16px;
+  background: var(--primary); color: var(--white);
+  text-decoration: none; padding: 13px 24px;
+  border-radius: 3px; font-size: 14px; font-weight: 600; text-align: center;
+}
+
+@media (max-width: 960px) {
+  .nav { padding: 16px 24px; }
+  .links { display: none; }
+  .mobileWrap { display: block; }
+}

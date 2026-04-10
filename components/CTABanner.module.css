@@ -1,0 +1,30 @@
+.banner {
+  background: var(--primary); text-align: center;
+  padding: 88px 52px; position: relative; overflow: hidden;
+}
+.banner::before {
+  content: '🍁';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 500px; opacity: 0.04; line-height: 1; pointer-events: none;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 56px); font-weight: 700;
+  margin-bottom: 16px; color: var(--white); position: relative;
+}
+.sub { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 40px; font-weight: 300; position: relative; }
+.ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+.btnWhite {
+  background: var(--white); color: var(--primary);
+  padding: 15px 40px; border-radius: 3px; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.03em; transition: all 0.2s;
+}
+.btnWhite:hover { background: var(--text); transform: translateY(-2px); }
+.btnOutline {
+  border: 1px solid rgba(255,255,255,0.45); color: var(--white);
+  padding: 15px 40px; border-radius: 3px; background: transparent; cursor: pointer;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.03em; transition: all 0.2s;
+}
+.btnOutline:hover { border-color: var(--white); }
+@media (max-width: 900px) { .banner { padding: 64px 24px; } }

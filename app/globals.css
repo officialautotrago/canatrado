@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ── Dynamic primary (set by ThemeInjector per visitor country) ── */
+  /* Default: Trust Blue — overridden to Maple Red on supplier/admin paths */
+  --primary:       #1A6FBF;
+  --primary-deep:  #125299;
+  --primary-tint:  rgba(26, 111, 191, 0.08);
+
+  /* ── Kept for backward-compat — ThemeInjector also updates these ── */
+  --maple:         #1A6FBF;
+  --maple-deep:    #125299;
+  --maple-glow:    rgba(26, 111, 191, 0.08);
+
+  /* ── Gold (stays fixed — Canadian identity accent) ── */
+  --gold:          #B8912A;
+  --gold-light:    #D4A84B;
+  --gold-glow:     rgba(184, 145, 42, 0.10);
+
+  /* ── Light theme surfaces ── */
+  --dark:          #FFFFFF;    /* page / section base    */
+  --dark2:         #F8F8F8;    /* alternate section      */
+  --dark3:         #F2F2F2;    /* page canvas / deepest  */
+  --blush:         #FFF5F5;    /* maple-tint section     */
+  --mid:           #E8E8E8;
+  --mid2:          #DCDCDC;
+
+  /* ── Borders ── */
+  --border:        rgba(0, 0, 0, 0.07);
+  --border2:       rgba(0, 0, 0, 0.12);
+
+  /* ── Text ── */
+  --text:          #111111;
+  --text2:         rgba(17, 17, 17, 0.65);
+  --muted:         rgba(17, 17, 17, 0.40);
+  --white:         #ffffff;
+  --green:         #16A34A;
+
+  /* ── Typography ── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Outfit', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark3);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; }
+button { font-family: var(--font-body); }
+input, select, textarea { font-family: var(--font-body); }

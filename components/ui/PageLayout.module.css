@@ -1,0 +1,4 @@
+.main {
+  padding-top: 72px; /* offset for fixed nav */
+  min-height: 100vh;
+}

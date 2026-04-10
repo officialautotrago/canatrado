@@ -1,0 +1,116 @@
+/* Shared styles for all legal pages */
+.container { max-width: 1120px; margin: 0 auto; }
+
+/* HERO */
+.hero {
+  padding: 100px 52px 64px; position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.heroBg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% -5%, rgba(184,145,42,0.1) 0%, transparent 65%);
+}
+.heroContent { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
+.label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 12px;
+}
+.sub { font-size: 14px; color: var(--muted); }
+
+/* BODY */
+.body { background: var(--dark); padding: 72px 52px 100px; }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; gap: 64px; align-items: start; }
+
+/* TOC */
+.toc { position: sticky; top: 92px; }
+.tocLabel {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 16px;
+}
+.tocLink {
+  display: block; font-size: 12px; color: var(--muted);
+  text-decoration: none; padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s; line-height: 1.4;
+}
+.tocLink:hover { color: var(--gold-light); }
+.tocLink:last-child { border-bottom: none; }
+
+/* CONTENT */
+.content {}
+.intro {
+  font-size: 16px; color: var(--text2); line-height: 1.8;
+  font-weight: 300; margin-bottom: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid var(--border);
+}
+
+.section {
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-of-type { border-bottom: none; }
+.section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 600; margin-bottom: 20px; letter-spacing: -0.01em;
+  color: var(--text);
+}
+.section h3 {
+  font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--text2); margin: 20px 0 12px; text-transform: uppercase;
+  font-size: 11px; letter-spacing: 0.12em;
+}
+.section p {
+  font-size: 15px; color: var(--text2); line-height: 1.8;
+  font-weight: 300; margin-bottom: 16px;
+}
+.section p:last-child { margin-bottom: 0; }
+.section ul {
+  list-style: none; margin: 0 0 16px; padding: 0;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.section ul li {
+  font-size: 14px; color: var(--text2); line-height: 1.7;
+  padding-left: 18px; position: relative;
+}
+.section ul li::before {
+  content: '·'; position: absolute; left: 0;
+  color: var(--maple); font-size: 18px; line-height: 1.2;
+}
+.section a { color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(212,168,75,0.3); }
+.section a:hover { border-color: var(--gold-light); }
+
+.contactBox {
+  background: var(--dark2); border: 1px solid var(--border);
+  border-radius: 4px; padding: 28px 32px; margin-top: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.contactBox p { margin: 0; font-size: 14px; }
+.contactBox a { color: var(--gold-light); text-decoration: none; }
+
+.relatedLinks {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border);
+}
+.relatedLink {
+  font-size: 13px; font-weight: 600; color: var(--gold-light);
+  text-decoration: none; padding: 10px 20px;
+  border: 1px solid rgba(184,145,42,0.3); border-radius: 3px;
+  transition: all 0.2s;
+}
+.relatedLink:hover { border-color: var(--gold-light); background: rgba(184,145,42,0.05); }
+
+@media (max-width: 900px) {
+  .hero { padding: 80px 24px 48px; }
+  .body { padding: 48px 24px 72px; }
+  .layout { grid-template-columns: 1fr; }
+  .toc { position: static; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 40px; }
+  .tocLabel { width: 100%; margin-bottom: 8px; }
+  .tocLink { border-bottom: none; padding: 4px 0; font-size: 11px; }
+}

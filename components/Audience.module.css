@@ -1,0 +1,35 @@
+.section { background: var(--dark); padding: 110px 52px; }
+.container { max-width: 1120px; margin: 0 auto; }
+.label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 60px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 4px; padding: 38px 32px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative; overflow: hidden; cursor: default;
+}
+.card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover { border-color: rgba(184,145,42,0.35); transform: translateY(-3px); }
+.card:hover::after { opacity: 1; }
+
+.icon { font-size: 28px; margin-bottom: 18px; }
+.tag { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--maple); margin-bottom: 12px; }
+.cardTitle { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.cardBody { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.cardCta {
+  display: inline-block; margin-top: 20px;
+  background: none; border: none; border-bottom: 1px solid rgba(212,168,75,0.3);
+  padding: 0 0 2px; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+  color: var(--gold-light); transition: border-color 0.2s;
+}
+.cardCta:hover { border-color: var(--gold-light); }
+
+@media (max-width: 900px) { .section { padding: 80px 24px; } }

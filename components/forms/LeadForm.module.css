@@ -1,0 +1,109 @@
+/* ─────────────────────────────────────────────────────────────
+   Shared form card — light theme, works on white/grey/blush sections
+───────────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 36px 32px;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+}
+
+/* Gradient accent line at top using dynamic primary */
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--gold), transparent);
+  border-radius: 8px 8px 0 0;
+}
+
+.cardHead { margin-bottom: 24px; }
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700; margin-bottom: 6px; color: var(--text);
+}
+.cardSub { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── FIELDS ── */
+.fields { display: flex; flex-direction: column; gap: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--dark2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  appearance: none;
+  width: 100%;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: var(--muted); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  background: var(--white);
+}
+.field textarea { height: 80px; resize: vertical; }
+
+/* Select arrow */
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(0,0,0,0.3)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.field select option { background: var(--white); color: var(--text); }
+
+/* ── SUBMIT ── */
+.submit {
+  width: 100%; padding: 14px;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: 6px;
+  font-size: 15px; font-weight: 700; letter-spacing: 0.03em;
+  cursor: pointer; font-family: inherit;
+  transition: all 0.2s; margin-top: 4px;
+}
+.submit:hover:not(:disabled) {
+  background: var(--primary-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--primary-tint);
+}
+.submit:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── FOOTER ── */
+.note {
+  font-size: 11px; color: var(--muted);
+  text-align: center; margin-top: 10px; line-height: 1.5;
+}
+.errorMsg { font-size: 12px; color: #C0392B; margin-top: 4px; }
+
+/* ── SUCCESS ── */
+.success { text-align: center; padding: 28px 8px; }
+.successIcon { font-size: 52px; margin-bottom: 18px; }
+.success h3 {
+  font-family: var(--font-display);
+  font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text);
+}
+.success p { font-size: 14px; color: var(--text2); line-height: 1.75; }
+.success strong { color: var(--primary); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .card { padding: 28px 20px; }
+  .row { grid-template-columns: 1fr; }
+}

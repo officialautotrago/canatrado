@@ -1,0 +1,31 @@
+.agreementsTable {
+  margin: 0 0 0 284px; /* align with content column (220px toc + 64px gap) */
+  display: flex; flex-direction: column; gap: 2px;
+  border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+  margin-bottom: 0;
+}
+.agreementRow {
+  display: grid; grid-template-columns: 80px 1fr 1fr;
+  gap: 0; background: var(--dark2);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.agreementRow:last-child { border-bottom: none; }
+.agreementRow:hover { background: var(--mid); }
+
+.agreementBadge {
+  background: var(--maple); color: white;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.06em;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px 16px;
+}
+.agreementDetail { padding: 20px 24px; border-right: 1px solid var(--border); }
+.agreementFull { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.agreementPartners { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.agreementBenefit { padding: 20px 24px; font-size: 13px; color: var(--text2); line-height: 1.6; display: flex; align-items: center; }
+
+@media (max-width: 900px) {
+  .agreementsTable { margin-left: 0; }
+  .agreementRow { grid-template-columns: 60px 1fr; }
+  .agreementBenefit { display: none; }
+}
